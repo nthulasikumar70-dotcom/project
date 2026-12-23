@@ -1,0 +1,62 @@
+
+import java.io.*;
+import java.util.*;
+
+public class TitanicAnalysis {
+
+    public static void main(String[] args) {
+
+        String file = "titanic.csv";
+        String line;
+        int rows = 0;
+
+        try {
+            BufferedReader br = new BufferedReader(
+                new FileReader(file));
+
+            String header = br.readLine();
+            String[] columns = header.split(",");
+
+            int colCount = columns.length;
+            int[] missing = new int[colCount];
+
+            System.out.println("TITANIC DATASET ANALYSIS");
+            System.out.println("Columns: " + colCount);
+
+            System.out.println("\nColumn Names:");
+            for (String col : columns) {
+                System.out.println(col);
+            }
+
+            while ((line = br.readLine()) != null) {
+
+                String[] data = line.split(",", -1);
+                rows++;
+
+                for (int i = 0; i < colCount; i++) {
+                    if (i >= data.length ||
+                        data[i].trim().isEmpty()) {
+                        missing[i]++;
+                    }
+                }
+            }
+
+            br.close();
+
+            System.out.println("\nTotal Rows: " + rows);
+            System.out.println("Total Columns: " + colCount);
+
+            System.out.println("\nMissing Values:");
+
+            for (int i = 0; i < colCount; i++) {
+                System.out.println(
+                    columns[i] + ": " + missing[i]);
+            }
+
+            System.out.println("\nDataset loaded successfully!");
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
